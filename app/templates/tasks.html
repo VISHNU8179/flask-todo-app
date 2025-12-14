@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %} Tasks {% endblock %}
+
+{% block content %}
+
+<div class="task-box">
+    <h2>Your Tasks</h2>
+
+    <form action="{{ url_for('tasks.add_task') }}" method="post">
+        <input type="text" name="title" class="form-control" placeholder="Enter New Task" required> <br>
+        <button type="submit " class="btn btn-primary">Add Task</button>
+    </form>
+
+    {% if tasks %}
+
+    <form action="{{ url_for('tasks.clear_tasks') }} " method="post">
+        <button type="submit" class="btn btn-clear">Clear All</button>
+        
+    </form>
+    <br><br>
+
+    <table class="tasks-table">
+        <thead>
+            <tr>
+                <th>Task</th>
+                <th>Status</th>
+                <th>Change</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+            <tr>
+                <td> {{ task.title }} </td>
+                <td> {{ task.status }} </td>
+
+                <td>
+                    <span class="badge {{ task.status|lower }} "> {{ task.status }}  </span>
+                </td>
+                <td>
+                    <form action="{{ url_for('tasks.toggle_status', task_id=task.id) }}" method="post">
+                        <button type="submit" class="btn-small">Next</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No tasks yet</p>
+    {% endif %}
+</div>
+
+{% endblock %}
